@@ -1,0 +1,238 @@
+{
+  "count": 0,
+  "terms": {
+    "Net Worth": [
+      "What you own minus what you owe.",
+      "Net Worth = Assets - Liabilities",
+      "Raj owns ₹10L and owes ₹4L, so his net worth is ₹6L."
+    ],
+    "Asset": [
+      "Anything you own that has monetary value.",
+      "Raj's flat, gold and savings are his assets."
+    ],
+    "Liability": [
+      "Money you owe to others.",
+      "Raj's ₹4L home loan is a liability."
+    ],
+    "Cash Flow": [
+      "Money moving in and out over a period.",
+      "Net Cash Flow = Cash In - Cash Out",
+      "Raj earns ₹30,000 and spends ₹22,000 a month, so cash flow is +₹8,000."
+    ],
+    "Budget": [
+      "A plan for how to spend and save income.",
+      "Savings = Income - Planned Expenses",
+      "Raj plans ₹12,000 for rent, ₹8,000 for food and ₹10,000 for savings."
+    ],
+    "Emergency Fund": [
+      "Cash set aside for unexpected costs.",
+      "Target = 3 to 6 x monthly expenses",
+      "With ₹20,000 monthly expenses, Raj aims for ₹60,000 to ₹1.2L."
+    ],
+    "Debt": [
+      "Borrowed money that must be repaid, usually with interest.",
+      "Raj takes a ₹50,000 personal loan."
+    ],
+    "Credit Score": [
+      "A 3-digit number showing how reliably you repay (300 to 900 in India).",
+      "Raj pays bills on time, so his score of 780 gets him cheaper loans."
+    ],
+    "Stock (Equity)": [
+      "A share of ownership in a company.",
+      "Raj buys 10 shares of a company and owns a tiny part of it."
+    ],
+    "Bond (Fixed Income)": [
+      "A loan you give to a government or company for regular interest.",
+      "Annual Interest = Face Value x Coupon Rate",
+      "Raj buys a ₹1,00,000 bond at 7% and gets ₹7,000 a year."
+    ],
+    "Mutual Fund": [
+      "A pooled fund run by a manager that invests in many assets.",
+      "NAV = (Assets - Liabilities) ÷ Units",
+      "Raj puts ₹5,000 a month into a mutual fund SIP."
+    ],
+    "ETF (Exchange-Traded Fund)": [
+      "A fund of many assets that trades on the stock exchange like a share.",
+      "Raj buys a Nifty 50 ETF through his demat account."
+    ],
+    "Index Fund": [
+      "A fund that copies a market index instead of picking stocks.",
+      "An index fund mirrors the Nifty 50, so it rises and falls with it."
+    ],
+    "Dividend": [
+      "A share of company profit paid to shareholders.",
+      "Dividend Income = Dividend per Share x Shares Held",
+      "₹5 per share on 100 shares pays Raj ₹500."
+    ],
+    "Capital Gain": [
+      "Profit from selling an asset for more than its purchase price.",
+      "Capital Gain = Selling Price - Purchase Price",
+      "Raj buys at ₹100 and sells at ₹130, a gain of ₹30 per share."
+    ],
+    "Portfolio": [
+      "The full collection of your investments.",
+      "Raj holds stocks, bonds and gold, together his portfolio."
+    ],
+    "Asset Allocation": [
+      "How you split money across asset types.",
+      "% in asset = Asset Value ÷ Total Portfolio x 100",
+      "Raj keeps 60% in stocks, 30% in bonds, 10% in gold."
+    ],
+    "Diversification": [
+      "Spreading money across many investments to reduce risk.",
+      "Raj owns 20 stocks across 5 sectors, so one bad stock hurts less."
+    ],
+    "Principal": [
+      "The original amount borrowed or invested.",
+      "Raj deposits ₹1,00,000; that ₹1,00,000 is the principal."
+    ],
+    "Interest Rate": [
+      "The percentage charged or earned on money over time.",
+      "Simple Interest = P x R x T ÷ 100",
+      "₹1,00,000 at 6% for 1 year earns ₹6,000."
+    ],
+    "APR (Annual Percentage Rate)": [
+      "Yearly cost of borrowing, including fees, with no compounding.",
+      "APR = (Interest + Fees) ÷ Principal ÷ Years x 100",
+      "A ₹1L loan with ₹8,000 yearly interest and fees has an APR of 8%."
+    ],
+    "APY (Annual Percentage Yield)": [
+      "Yearly return including compounding.",
+      "APY = (1 + r ÷ n)^n - 1",
+      "6% compounded monthly gives APY = (1 + 0.06 ÷ 12)^12 - 1 = 6.17%."
+    ],
+    "Arbitrage": [
+      "Profiting from a price gap for the same asset in two markets.",
+      "Profit = Sell Price - Buy Price",
+      "Raj buys a share at ₹100 on one exchange and sells at ₹101 on another."
+    ],
+    "Opportunity Cost": [
+      "The value of the best option you give up.",
+      "Opp. Cost = Return of Best Option Not Chosen - Return of Chosen Option",
+      "Raj keeps ₹1L idle instead of earning 7%, so he loses ₹7,000."
+    ],
+    "Leverage": [
+      "Using borrowed money to invest more.",
+      "Leverage = Total Assets ÷ Own Capital",
+      "Raj adds a ₹5L loan to ₹5L of his own, so leverage is 2x."
+    ],
+    "Depreciation": [
+      "The fall in an asset's value over time.",
+      "Annual Depreciation = (Cost - Salvage Value) ÷ Useful Life",
+      "A ₹10L car with ₹2L resale value over 8 years loses ₹1L a year."
+    ],
+    "Yield": [
+      "Income an investment pays each year as a % of its price.",
+      "Yield = Annual Income ÷ Price x 100",
+      "A ₹100 share paying ₹4 a year has a 4% yield."
+    ],
+    "ROI (Return on Investment)": [
+      "Profit as a percentage of the amount invested.",
+      "ROI = (Gain - Cost) ÷ Cost x 100",
+      "Raj invests ₹50,000 and sells for ₹60,000, so ROI = 20%."
+    ],
+    "Bull Market": [
+      "A period of rising prices, usually a 20%+ rise from a low.",
+      "The Sensex climbs for 18 months and investors feel confident."
+    ],
+    "Bear Market": [
+      "A period of falling prices, usually a 20%+ drop from a high.",
+      "Decline % = (Peak - Current) ÷ Peak x 100",
+      "An index falls from 20,000 to 15,000, a 25% drop."
+    ],
+    "Volatility": [
+      "How sharply and quickly prices move up and down.",
+      "Measured by standard deviation of returns",
+      "A stock jumping ±5% daily is more volatile than one moving ±1%."
+    ],
+    "Liquidity": [
+      "How quickly an asset turns into cash without losing value.",
+      "Current Ratio = Current Assets ÷ Current Liabilities",
+      "Savings are highly liquid; a plot of land is not."
+    ],
+    "Recession": [
+      "A significant, lasting fall in economic activity, often 2 quarters of negative GDP.",
+      "GDP shrinks two quarters in a row and job losses rise."
+    ],
+    "GDP (Gross Domestic Product)": [
+      "Total value of goods and services a country produces in a year.",
+      "GDP = C + I + G + (X - M)",
+      "Consumption, investment, government spending and net exports add up to GDP."
+    ],
+    "Central Bank": [
+      "The national bank that manages currency, interest rates and money supply.",
+      "The Reserve Bank of India (RBI) is India's central bank."
+    ],
+    "Federal Reserve (The Fed)": [
+      "The central bank of the United States.",
+      "When the Fed raises rates, global markets often react."
+    ],
+    "Monetary Policy": [
+      "Central bank actions on interest rates and money supply to steer the economy.",
+      "The RBI cuts the repo rate to make loans cheaper and boost spending."
+    ],
+    "Fiscal Policy": [
+      "Government decisions on taxes and spending to steer the economy.",
+      "Budget Deficit = Spending - Tax Revenue",
+      "The government lowers income tax and spends more on roads."
+    ],
+    "Revenue (Top Line)": [
+      "Total money a company earns from sales before any costs.",
+      "Revenue = Price x Units Sold",
+      "A shop sells 1,000 shirts at ₹500, so revenue is ₹5,00,000."
+    ],
+    "Net Income (Bottom Line)": [
+      "Profit left after all expenses, interest and taxes.",
+      "Net Income = Revenue - All Expenses - Taxes",
+      "Revenue ₹5L minus ₹4.2L of costs and tax leaves ₹80,000."
+    ],
+    "Profit Margin": [
+      "Net income as a percentage of revenue.",
+      "Margin = Net Income ÷ Revenue x 100",
+      "₹80,000 on ₹5,00,000 revenue is a 16% margin."
+    ],
+    "Balance Sheet": [
+      "Snapshot of what a company owns, owes and its owners' stake on one date.",
+      "Assets = Liabilities + Equity",
+      "Assets ₹10Cr = Liabilities ₹4Cr + Equity ₹6Cr."
+    ],
+    "Income Statement": [
+      "Report of revenue, expenses and profit over a period.",
+      "Net Income = Revenue - Expenses",
+      "A quarterly statement shows sales, costs and the resulting profit."
+    ],
+    "Cash Flow Statement": [
+      "Report of actual cash in and out from operating, investing and financing activities.",
+      "Net Cash = Operating + Investing + Financing",
+      "A firm is profitable on paper but shows low cash because customers pay late."
+    ],
+    "Valuation": [
+      "The estimated worth of a company or asset.",
+      "P/E = Share Price ÷ Earnings per Share",
+      "A ₹200 share with ₹10 EPS has a P/E of 20."
+    ],
+    "IPO (Initial Public Offering)": [
+      "A company's first sale of shares to the public.",
+      "A startup lists on the NSE and the public can buy its shares for the first time."
+    ],
+    "Risk Tolerance": [
+      "How much loss you can handle emotionally and financially.",
+      "Raj loses sleep if his portfolio falls 10%, so he prefers safer assets."
+    ],
+    "Time Horizon": [
+      "How long you plan to keep money invested before needing it.",
+      "Horizon = Goal Year - Current Year",
+      "Saving for a house in 2036 gives Raj a 10-year horizon."
+    ],
+    "Working Capital": [
+      "Funds available for a company's day-to-day operations.",
+      "Working Capital = Current Assets - Current Liabilities",
+      "₹8L current assets minus ₹5L current liabilities is ₹3L."
+    ],
+    "Amortization": [
+      "Paying off a loan in regular instalments, or spreading an intangible asset's cost over time.",
+      "EMI = P x r x (1+r)^n ÷ ((1+r)^n - 1)",
+      "Raj repays his home loan through fixed monthly EMIs."
+    ]
+  }
+}
