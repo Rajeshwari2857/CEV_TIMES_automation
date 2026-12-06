@@ -3,7 +3,7 @@ import re, os, requests, csv
 from flask import Flask, render_template, url_for
 from pathlib import Path
 from datetime import datetime
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError   #to handle playwright-specific timeout exceptions
+import yfinance as yf
 
 
 views = Flask(__name__, template_folder='../templates')
@@ -88,13 +88,18 @@ def scraping_of_companies(url):
 def update_market_data():
     gainers = scraping_of_companies(gainers_url)
     losers = scraping_of_companies(losers_url)
-    indices = nifty_and_sensex(gainers_url)
+    indices = nifty_and_sensex()
 
     save_to_csv(gainers, FILES_DIR / "gainers.csv")
     save_to_csv(losers, FILES_DIR / "losers.csv")
     
     # in case the scraping fails, previously collected data shouldnt be destroyed
     if indices:
+        print("Indices:", indices)
+        print("Type:", type(indices))
+        print("Element types:", [type(item) for item in indices])
+        print("Indices:", repr(indices))
+        print("Indices type:", type(indices))
         save_to_csv(indices, FILES_DIR / "indices.csv")
     else:
         print("Indices update failed. Previous data retained.")
@@ -114,87 +119,36 @@ def read_from_csv(filename):
     return companies
     
     
-def nifty_and_sensex(url):
+def nifty_and_sensex():
     indices = []
 
-    try:
-        # starts playwright and assigns its instance to the variable p, conceptually similar to 
-            # with open("data.json", "r") as f:
-        with sync_playwright() as p:
+    symbols = {
+        "NIFTY 50" : "^NSEI",
+        "SENSEX" : "^BSESN",
+    }
+    for name, symbol in symbols.items():
+        try: 
+            ticker = yf.Ticker(symbol)
+            data = ticker.history(period="5d")
             
-            # launching a Chromium browser instance (playwright supports 3 browser engines: Chromium, Firefox, Webkit)
-            browser = p.chromium.launch(headless=False)
-            # headless decides whether the browser window is visible 
-            # headless=False: a visible browser opens on screen, 
-            # headless=True: browser runs in the bg without opening a visible window
+            closing_prices = data["Close"].dropna()
             
-            # create a new browser page, like opening a new tab in chrome
-            page = browser.new_page()
-            # page object allows navigation of websites, execution of javascript and extraction of content programically
-            
-            page.goto(url, wait_until='domcontentloaded')
-            # asks plyawright to wait until the initial HTML document has been parsed, no guarantee that nifty and sensex values have been loaded
-            page.wait_for_timeout(5000)
-            
-            response = page.goto(url, wait_until="domcontentloaded")
+            latest_close = closing_prices.iloc[-1]
+            previous_close = closing_prices.iloc[-2]
 
-            if page.title().strip().lower() == "access denied":
-                raise RuntimeError("Moneycontrol denied browser access")
-            # prevents the scraper from unnecessarily waiting 10 secs if access has already been denied
+            change = latest_close - previous_close
+            percentage = (change / previous_close) * 100
+
+            # .2f rounds up the number to 2 decimal places
+            indices.append({
+                "name": name,
+                "price": f"{latest_close:.2f}",
+                "change": f"{change:+.2f} ({percentage:+.2f}%)"
+            })
             
-            if response and response.status >= 400:
-                raise RuntimeError(f"HTTP error: {response.status}")
-            
-            page.wait_for_selector(
-                'div[class*="IndicesTicker_web_flexItm"]',
-                state="attached",
-                timeout=20000
-            )
-            # wait until a matching element becomes visible
-            # playwright uses CSS selectors in wait_for_selector():
-                # [class*="abc"]: contains abc
-                # [class^="abc"]: starts with abc
-                # [class*="^abc"]: contains the literal string "^abc"
-            
-            html = page.content()
-            # requests.get() retrieves server's original response
-            # page.content() retrieves the updated HTML, including changes made by JavaScript
-            browser.close()
-        
-        
-        soup = BeautifulSoup(html, 'lxml')
-        items = soup.find_all(
-            'div', 
-            class_=re.compile(r'^IndicesTicker_web_flexItm')
-        )
-        
-        print("Matched items:", len(items))
-
-        for item in items:
-            name_tag = item.find("span")
-            price_tag = item.find(
-                "span",
-                class_=re.compile(r"^IndicesTicker_web_hl")
-            )
-            change_tag = item.find(
-                "span",
-                class_=re.compile(r"^IndicesTicker_web_upDnVal")
-            )
-
-            if name_tag and price_tag and change_tag:
-                indices.append({
-                    "name": name_tag.get_text(strip=True),
-                    "price": price_tag.get_text(strip=True),
-                    "change": change_tag.get_text(" ", strip=True),
-                })
-
-    # handles request related exceptions such as HTTP errors, connection failures or timeout
-    except PlaywrightTimeoutError as e:
-        print("Request failed:", e)
-
-    # handles any other exceptions
-    except Exception as e:
-        print("Indices scrape failed:", e)
+        # handles any other exceptions
+        except Exception as e:
+            print("Indices scrape failed:", e)
 
     print("Freshly scraped indices:", indices)
     return indices
