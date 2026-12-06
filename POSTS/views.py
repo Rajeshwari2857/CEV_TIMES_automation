@@ -3,6 +3,8 @@ import re, os, requests, csv
 from flask import Flask, render_template, url_for
 from pathlib import Path
 from datetime import datetime
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError   #to handle playwright-specific timeout exceptions
+
 
 views = Flask(__name__, template_folder='../templates')
 
@@ -21,8 +23,10 @@ losers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-losers-nse'
 def home():
     gainers = read_from_csv(FILES_DIR/ 'gainers.csv')
     losers = read_from_csv(FILES_DIR/ 'losers.csv')
-    
-    return render_template('posts.html', gainers=gainers, losers=losers)
+    indices = read_from_csv(FILES_DIR/ 'indices.csv')
+    print("Read from CSV:", indices)
+    return render_template('posts.html', gainers=gainers, losers=losers, indices=indices)
+
 
 def scraping_of_companies(url):
     
@@ -104,41 +108,51 @@ def read_from_csv(filename):
             
     return companies
     
-def check_if_update_needed():
-
-    # Check when the last update happened
-    if LAST_UPDATE_FILE.exists():
-        last_update = datetime.fromisoformat(
-            LAST_UPDATE_FILE.read_text()
-        )
-
-        hours_passed = (datetime.now() - last_update).total_seconds() / 3600
-
-        # 24 hours havent passed, same data stays
-        if hours_passed < 24:
-            exit()
-
-    # 24 hours have passed, or this is the first run
-    update_market_data()
-
-    # Save the current time
-    LAST_UPDATE_FILE.write_text(
-        datetime.now().isoformat()
-    )
-    
     
 def nifty_and_sensex(url):
     indices = []
 
     try:
-        response = requests.get(url, timeout=15)
-        response.raise_for_status()
-                
-        print("Status:", response.status_code)
-        print("URL:", response.url)
+        # starts playwright and assigns its instance to the variable p, conceptually similar to 
+            # with open("data.json", "r") as f:
+        with sync_playwright() as p:
+            
+            # launching a Chromium browser instance (playwright supports 3 browser engines: Chromium, Firefox, Webkit)
+            browser = p.chromium.launch(headless=False)
+            # headless decides whether the browser window is visible 
+            # headless=False: a visible browser opens on screen, 
+            # headless=True: browser runs in the bg without opening a visible window
+            
+            # create a new browser page, like opening a new tab in chrome
+            page = browser.new_page()
+            # page object allows navigation of websites, execution of javascript and extraction of content programically
+            
+            page.goto(url, wait_until='domcontentloaded')
+            # asks plyawright to wait until the initial HTML document has been parsed, no guarantee that nifty and sensex values have been loaded
+            page.wait_for_timeout(5000)
+            
+            page.wait_for_selector(
+                'div[class*="IndicesTicker_web_flexItm"]',
+                state="attached",
+                timeout=20000
+            )
+            # wait until a matching element becomes visible
+            # playwright uses CSS selectors in wait_for_selector():
+                # [class*="abc"]: contains abc
+                # [class^="abc"]: starts with abc
+                # [class*="^abc"]: contains the literal string "^abc"
+            
+            html = page.content()
+            # requests.get() retrieves server's original response
+            # page.content() retrieves the updated HTML, including changes made by JavaScript
+            browser.close()
         
-        soup = BeautifulSoup(response.content, 'lxml')
-        items = soup.find_all('div', class_=re.compile(r'^IndicesTicker_web_flexItm'))
+        
+        soup = BeautifulSoup(html, 'lxml')
+        items = soup.find_all(
+            'div', 
+            class_=re.compile(r'^IndicesTicker_web_flexItm')
+        )
         
         print("Matched items:", len(items))
 
@@ -161,13 +175,14 @@ def nifty_and_sensex(url):
                 })
 
     # handles request related exceptions such as HTTP errors, connection failures or timeout
-    except requests.RequestException as e:
+    except PlaywrightTimeoutError as e:
         print("Request failed:", e)
 
     # handles any other exceptions
     except Exception as e:
         print("Indices scrape failed:", e)
 
+    print("Freshly scraped indices:", indices)
     return indices
 
 
