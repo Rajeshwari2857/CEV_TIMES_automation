@@ -92,7 +92,12 @@ def update_market_data():
 
     save_to_csv(gainers, FILES_DIR / "gainers.csv")
     save_to_csv(losers, FILES_DIR / "losers.csv")
-    save_to_csv(indices, FILES_DIR / "indices.csv")
+    
+    # in case the scraping fails, previously collected data shouldnt be destroyed
+    if indices:
+        save_to_csv(indices, FILES_DIR / "indices.csv")
+    else:
+        print("Indices update failed. Previous data retained.")
     
     return None
 
@@ -130,6 +135,15 @@ def nifty_and_sensex(url):
             page.goto(url, wait_until='domcontentloaded')
             # asks plyawright to wait until the initial HTML document has been parsed, no guarantee that nifty and sensex values have been loaded
             page.wait_for_timeout(5000)
+            
+            response = page.goto(url, wait_until="domcontentloaded")
+
+            if page.title().strip().lower() == "access denied":
+                raise RuntimeError("Moneycontrol denied browser access")
+            # prevents the scraper from unnecessarily waiting 10 secs if access has already been denied
+            
+            if response and response.status >= 400:
+                raise RuntimeError(f"HTTP error: {response.status}")
             
             page.wait_for_selector(
                 'div[class*="IndicesTicker_web_flexItm"]',
