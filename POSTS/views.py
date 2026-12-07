@@ -110,6 +110,17 @@ def read_from_csv(filename):
     return companies
     
     
+def read_from_json(filename):
+    try:   
+        with open(filename, 'r', newline='', encoding='utf-8') as file:
+            data = main.json.load(file)
+            
+    except (OSError, main.json.JSONDecodeError) as e:
+        print(f"Could not read {filename}: {e}")
+        
+    return data
+
+    
 def nifty_and_sensex():
     indices = []
 

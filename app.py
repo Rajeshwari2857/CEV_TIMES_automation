@@ -14,10 +14,12 @@ losers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-losers-nse'
 def home():
     gainers = views.read_from_csv('POSTS/files/gainers.csv')
     losers = views.read_from_csv('POSTS/files/losers.csv')
-    date = datetime.date.today().strftime("%d %B %Y")
     indices = views.read_from_csv('POSTS/files/indices.csv')
-    result = main.generate_daily_news()
-    headlines = result['business_headlines']
+    
+    selected = views.read_from_json(main.SELECTION_BACKUP_FILE)
+    headlines = selected.get("selected_national_headlines", [])
+    
+    date = datetime.date.today().strftime("%d %B %Y")
     
     context = {
         "gainers": gainers,
@@ -30,7 +32,7 @@ def home():
     return render_template('posts.html', **context)
 
 
-# update button to update manually if someone wishes to
+# update button to manually update the market data
 @app.route('/posts/update-market-data')
 def update_market_data_button():
     views.update_market_data()

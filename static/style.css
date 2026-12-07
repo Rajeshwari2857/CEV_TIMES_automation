@@ -12,12 +12,24 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 /* FIX: media never renders at natural pixel size */
-img{display:block;max-width:100%;height:auto}
-i{font-style:normal}                       /* <i> is italic by default */
+img { 
+  display:block;
+  max-width:100%;
+  height:auto
+}
 
-/* FIX: no justify-content:center on an overflowing flex row (it clips the left edge,
-   unscrollable). Auto margins on the poster centre it safely. */
-body{background:#d9d6ce;display:flex;padding:24px}
+i {
+  font-style:normal
+}
+/* <i> is italic by default */
+
+/* FIX: no justify-content:center on an overflowing flex row (it clips the left edge, unscrollable). 
+Auto margins on the poster centre it safely. */
+body {
+  background:#d9d6ce; 
+  display:flex;
+  padding:24px
+}
 
 /* POSTER: fixed width so PNG export is consistent; flex:none stops it shrinking */
 .poster{
@@ -31,14 +43,42 @@ body{background:#d9d6ce;display:flex;padding:24px}
   border-top:6px solid var(--ink);
 }
 
-.box{border:1.5px solid var(--ink);border-radius:10px;position:relative}
+.box {
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  position:relative
+}
 
 /* Shared: image fills its slot without distortion */
-.slot,.mast-art,.art{display:grid;place-items:center;min-width:0;overflow:hidden}
-.slot img,.mast-art img,.art img{width:100%;height:100%;object-fit:contain}
-.slot,.mast-art{height:130px;color:#999;font-size:12px;text-align:center}
-.mast-art{width:190px;height:150px}
-.art{width:300px;height:300px}
+.slot, .mast-art, .art {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  overflow:hidden
+}
+
+.slot img, .mast-art img, .art img {
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+
+.slot, .mast-art {
+  height:130px;
+  color:#999;
+  font-size:12px;
+  text-align:center
+}
+
+.mast-art{
+  width:190px;
+  height:150px;
+}
+
+.art {
+  width:300px;
+  height:300px
+}
 
 /* MASTHEAD */
 .masthead{
@@ -47,33 +87,83 @@ body{background:#d9d6ce;display:flex;padding:24px}
   align-items:center;
   padding:22px 0 14px;
 }
+
+.mast-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mast-art img {
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+}
+
 .mast-title{text-align:center}
+
 .mast-title h1{
   font-family:var(--display);
-  font-size:56px;                          /* was 62: 62px + 2x70px rules overflowed 540px */
+  font-size:56px;
   letter-spacing:1px;
   line-height:1;
-  white-space:nowrap;                      /* never wrap the title */
-  display:flex;align-items:center;justify-content:center;gap:14px;
+  white-space:nowrap;/* never wrap the title */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
 }
-.mast-title h1::before,.mast-title h1::after{
-  content:"";flex:1 1 0;min-width:12px;max-width:70px;   /* rules give way, text doesn't */
+
+.mast-title h1::before, .mast-title h1::after {
+  content:"";
+  flex:1 1 0;
+  min-width:12px;
+  max-width:70px;   /* rules give way, text doesn't */
   border-top:1.5px solid var(--ink);
 }
+
 .tagline{
-  font-family:var(--head);font-weight:500;font-size:22px;letter-spacing:2px;
-  line-height:1.35;margin-top:14px;text-transform:uppercase;
+  font-family:var(--head);
+  font-weight:500;
+  font-size:22px;
+  letter-spacing:2px;
+  line-height:1.35;
+  margin-top:14px;
+  text-transform:uppercase;
 }
-.logo{text-align:center}
+
+.logo {
+  text-align:center
+}
+
 .logo-circle{
-  width:150px;height:150px;border:3px solid var(--ink);border-radius:50%;
-  margin:0 auto 6px;display:grid;place-items:center;
-  font-family:var(--display);font-size:30px;line-height:1;
+  width:150px;
+  height:150px;
+  border:3px solid var(--ink);
+  border-radius:50%;
+  margin:0 auto 6px;
+  display:grid;
+  place-items:center;
+  font-family:var(--display);
+  font-size:30px;
+  line-height:1;
 }
-.logo small{font-family:var(--head);font-size:15px;letter-spacing:.5px;white-space:nowrap}
+
+.logo small {
+  font-family:var(--head);
+  font-size:15px;
+  letter-spacing:.5px;
+  white-space:nowrap
+}
 
 /* DATE BAR */
-.datebar{display:flex;border-top:4px double var(--ink);border-bottom:1.5px solid var(--ink);margin-top:6px}
+.datebar {
+  display:flex;
+  border-top:4px double var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  margin-top:6px
+}
+
 .date{
   flex:none;background:var(--ink);color:#fff;font-family:var(--head);
   font-size:32px;font-weight:500;padding:10px 24px;min-width:310px;white-space:nowrap;
