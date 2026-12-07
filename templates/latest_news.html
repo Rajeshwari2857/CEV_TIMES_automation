@@ -43,8 +43,10 @@
 
             {% endfor %}
 
-        {% else %}
+        {% elif request.method == 'POST' %}
             <p>The news summary is unavailable right now.</p>
+        {% else %}
+            <p>Click the button below to fetch and generate today's news.</p>
         {% endif %}
 
         

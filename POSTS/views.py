@@ -3,8 +3,11 @@ import re, os, requests, csv
 from flask import Flask, render_template, url_for
 from pathlib import Path
 from datetime import datetime
+import yfinance as yf
+from LATEST_NEWS import main
 
 views = Flask(__name__, template_folder='../templates')
+
 
 BASE_DIR = Path(__file__).resolve().parent
 FILES_DIR = BASE_DIR / "files"
@@ -16,23 +19,17 @@ gainers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-gainers-nse'
 losers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-losers-nse'
 
 
-# THIS IS TEMPORARY, ONLY UNTIL IM NOT EXECUTING IN APP.PY
-@views.route('/')
-def home():
-    gainers = read_from_csv(FILES_DIR/ 'gainers.csv')
-    losers = read_from_csv(FILES_DIR/ 'losers.csv')
-    
-    return render_template('posts.html', gainers=gainers, losers=losers)
-
 def scraping_of_companies(url):
     
     companies = []
 
     try:
         # html content stored in companies
-        response = requests.get(url, timeout=15) #wait till 15 seconds for the server to respond, then raise a TIMEOUT exception, if it doesnt respond
+        response = requests.get(url, timeout=15)
+        #wait till 15 seconds for the server to respond, then raise a TIMEOUT exception, if it doesnt respond
         
-        response.raise_for_status() #checks the status code and prevents the scraper from parsing an error page as if it were data 
+        response.raise_for_status() 
+        #checks the status code and prevents the scraper from parsing an error page as if it were data 
         
         soup = BeautifulSoup(response.content, 'lxml')
         # companies.content -> raw bytes 
@@ -59,7 +56,8 @@ def scraping_of_companies(url):
 
             if name_tag and price_tag:
                 name = name_tag.get_text(strip=True)
-                price = price_tag.find(string=True, recursive=False).strip() # Extract only the direct text, excluding nested daily change
+                price = price_tag.find(string=True, recursive=False).strip() 
+                # Extract only the direct text, excluding nested daily change
                 price_change = price_change_tag.get_text(' ', strip=True)
 
                 companies.append({
@@ -81,10 +79,21 @@ def scraping_of_companies(url):
 def update_market_data():
     gainers = scraping_of_companies(gainers_url)
     losers = scraping_of_companies(losers_url)
-    indices = nifty_and_sensex(gainers_url)
+    indices = nifty_and_sensex()
 
     save_to_csv(gainers, FILES_DIR / "gainers.csv")
     save_to_csv(losers, FILES_DIR / "losers.csv")
+    
+    # in case the scraping fails, previously collected data shouldnt be destroyed
+    if indices:
+        print("Indices:", indices)
+        print("Type:", type(indices))
+        print("Element types:", [type(item) for item in indices])
+        print("Indices:", repr(indices))
+        print("Indices type:", type(indices))
+        save_to_csv(indices, FILES_DIR / "indices.csv")
+    else:
+        print("Indices update failed. Previous data retained.")
     
     return None
 
@@ -100,50 +109,48 @@ def read_from_csv(filename):
             
     return companies
     
-def check_if_update_needed():
-
-    # Check when the last update happened
-    if LAST_UPDATE_FILE.exists():
-        last_update = datetime.fromisoformat(
-            LAST_UPDATE_FILE.read_text()
-        )
-
-        hours_passed = (datetime.now() - last_update).total_seconds() / 3600
-
-        # 24 hours havent passed, same data stays
-        if hours_passed < 24:
-            exit()
-
-    # 24 hours have passed, or this is the first run
-    update_market_data()
-
-    # Save the current time
-    LAST_UPDATE_FILE.write_text(
-        datetime.now().isoformat()
-    )
     
+def read_from_json(filename):
+    try:   
+        with open(filename, 'r', newline='', encoding='utf-8') as file:
+            data = main.json.load(file)
+            
+    except (OSError, main.json.JSONDecodeError) as e:
+        print(f"Could not read {filename}: {e}")
+        
+    return data
+
     
-def nifty_and_sensex(url):
+def nifty_and_sensex():
     indices = []
-    response = requests.get(url, timeout=15)
-    soup = BeautifulSoup(response.content, 'lxml')
-    items= soup.find_all('div', class_=re.compile(r'^IndicesTicker_web_flexItm'))
-    
-    for item in items:
-        name_tag = item.find('span')
-        value_tag = item.find('span', class_=re.compile(r'^IndicesTicker_web_hl'))
-        change_tag = item.find('span', class_=re.compile(r'^IndicesTicker_web_upDnVal'))
-        
-        if name_tag and value_tag and change_tag:
-            name = name_tag.get_text(strip=True)
-            value = value_tag.get_text(strip=True)
-            change = change_tag.get_text(strip=True)
-        
-    indices.append({
-        'name': name,
-        'value': value,
-        'change': change,
-    })
+
+    symbols = {
+        "NIFTY 50" : "^NSEI",
+        "SENSEX" : "^BSESN",
+    }
+    for name, symbol in symbols.items():
+        try: 
+            ticker = yf.Ticker(symbol)
+            data = ticker.history(period="5d")
+            
+            closing_prices = data["Close"].dropna()
+            
+            latest_close = closing_prices.iloc[-1]
+            previous_close = closing_prices.iloc[-2]
+
+            change = latest_close - previous_close
+            percentage = (change / previous_close) * 100
+
+            # .2f rounds up the number to 2 decimal places
+            indices.append({
+                "name": name,
+                "price": f"{latest_close:.2f}",
+                "change": f"{change:+.2f} ({percentage:+.2f}%)"
+            })
+            
+        # handles any other exceptions
+        except Exception as e:
+            print("Indices scrape failed:", e)
 
     return indices
 

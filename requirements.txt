@@ -11,3 +11,5 @@ flask
 Flask
 python-dotenv
 google-genai
+
+yfinance
