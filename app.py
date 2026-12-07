@@ -15,10 +15,19 @@ def home():
     gainers = views.read_from_csv('POSTS/files/gainers.csv')
     losers = views.read_from_csv('POSTS/files/losers.csv')
     date = datetime.date.today().strftime("%d %B %Y")
-    indices = views.nifty_and_sensex()
-   
+    indices = views.read_from_csv('POSTS/files/indices.csv')
+    result = main.generate_daily_news()
+    headlines = result['business_headlines']
     
-    return render_template('posts.html', gainers=gainers, losers=losers, date=date, indices=indices)
+    context = {
+        "gainers": gainers,
+        "losers": losers,
+        "date": date,
+        "indices": indices,
+        "headlines": headlines,
+    }
+    
+    return render_template('posts.html', **context)
 
 
 # update button to update manually if someone wishes to

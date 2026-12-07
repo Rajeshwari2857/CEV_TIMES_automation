@@ -121,7 +121,7 @@
       <h2>Headlines</h2>
       <ul>
         {% for h in (headlines or [])[:5] %}
-        <li>{{ h }}</li>
+        <li>{{ h.headline }}</li>
         {% endfor %}
       </ul>
     </div>

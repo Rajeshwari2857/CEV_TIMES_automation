@@ -4,9 +4,10 @@ from flask import Flask, render_template, url_for
 from pathlib import Path
 from datetime import datetime
 import yfinance as yf
-
+from LATEST_NEWS import main
 
 views = Flask(__name__, template_folder='../templates')
+
 
 BASE_DIR = Path(__file__).resolve().parent
 FILES_DIR = BASE_DIR / "files"
@@ -16,16 +17,6 @@ LAST_UPDATE_FILE = BASE_DIR / "last_update.txt"
 
 gainers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-gainers-nse'
 losers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-losers-nse'
-
-
-# THIS IS TEMPORARY, ONLY UNTIL IM NOT EXECUTING IN APP.PY
-@views.route('/')
-def home():
-    gainers = read_from_csv(FILES_DIR/ 'gainers.csv')
-    losers = read_from_csv(FILES_DIR/ 'losers.csv')
-    indices = read_from_csv(FILES_DIR/ 'indices.csv')
-    print("Read from CSV:", indices)
-    return render_template('posts.html', gainers=gainers, losers=losers, indices=indices)
 
 
 def scraping_of_companies(url):
