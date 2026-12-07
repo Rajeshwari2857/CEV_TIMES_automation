@@ -36,6 +36,7 @@ def home():
 @app.route('/posts/update-market-data')
 def update_market_data_button():
     views.update_market_data()
+    main.generate_daily_news()
     return redirect(url_for('home'))
 
 

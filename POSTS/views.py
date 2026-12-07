@@ -152,7 +152,6 @@ def nifty_and_sensex():
         except Exception as e:
             print("Indices scrape failed:", e)
 
-    print("Freshly scraped indices:", indices)
     return indices
 
 
