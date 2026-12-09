@@ -19,6 +19,8 @@ def home():
     selected = views.read_from_json(main.SELECTION_BACKUP_FILE)
     headlines = selected.get("selected_national_headlines", [])
     
+    byte = main.get_financial_byte()
+    
     date = datetime.date.today().strftime("%d %B %Y")
     
     context = {
@@ -27,6 +29,7 @@ def home():
         "date": date,
         "indices": indices,
         "headlines": headlines,
+        "byte": byte,
     }
     
     return render_template('posts.html', **context)
@@ -37,6 +40,8 @@ def home():
 def update_market_data_button():
     views.update_market_data()
     main.generate_daily_news()
+    main.update_finance_byte()
+
     return redirect(url_for('home'))
 
 

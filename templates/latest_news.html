@@ -7,11 +7,6 @@
 
     <!-- HEADLINES -->
     <section class="headlines">
-        <h2>Business headlines</h2>
-            {% for h in business_headlines %}
-                <p><a href="{{ h.url }}">{{ h.headline }}</a></p>
-            {% endfor %} 
-            
         <h2>National headlines</h2>
             {% for h in two_national_headlines %}
                 <p><a href="{{ h.url }}">{{ h.headline }}</a></p>

@@ -50,26 +50,33 @@ body {
 }
 
 /* Shared: image fills its slot without distortion */
-.slot, .mast-art, .art {
+.slot-bull, slot-book, .mast-art, .art {
   display:grid;
   place-items:center;
   min-width:0;
-  overflow:hidden
+  overflow:hidden;
 }
 
-.slot img, .mast-art img, .art img {
+.slot-bull, slot-book img, .mast-art img, .art img {
   width:100%;
   height:100%;
   object-fit:contain
 }
 
-.slot, .mast-art {
+.slot-bull, slot-book, .mast-art {
   height:130px;
   color:#999;
   font-size:12px;
   text-align:center
 }
 
+.slot-bull {
+  transform: scale(1.5);
+}
+
+.slot-book {
+  transform: scale(1.3);
+}
 .art {
   width:300px;
   height:300px

@@ -24,7 +24,8 @@ DAILY_FINANCE_BYTE_FILE = os.path.join(DATA_DIR, 'daily_finance_byte.json')
 FINANCE_BYTE_DATE_FILE = os.path.join(DATA_DIR, 'last_finance_update.txt')
 FINANCE_WARNING_COUNT = 48
 
-GOTO_NEXT_TERM = False
+# change the term every 24 hours
+GOTO_NEXT_TERM = True 
 
 os.makedirs(DATA_DIR, exist_ok=True)
 load_dotenv()
@@ -399,6 +400,23 @@ def update_finance_byte():
             f.write(today)
 
     return daily
+
+
+def get_financial_byte():
+    finance_byte = read_json_file(DAILY_FINANCE_BYTE_FILE)
+    
+    if not isinstance(finance_byte, dict):
+        return {}
+    
+    for term, details in finance_byte.items():
+        if isinstance(details, list) and details:
+            return {
+                "term": term,
+                "definition": details[0],
+                "points": details[1:],
+            }
+    
+    return {}
 
 
 def generate_daily_news():

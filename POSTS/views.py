@@ -86,11 +86,6 @@ def update_market_data():
     
     # in case the scraping fails, previously collected data shouldnt be destroyed
     if indices:
-        print("Indices:", indices)
-        print("Type:", type(indices))
-        print("Element types:", [type(item) for item in indices])
-        print("Indices:", repr(indices))
-        print("Indices type:", type(indices))
         save_to_csv(indices, FILES_DIR / "indices.csv")
     else:
         print("Indices update failed. Previous data retained.")

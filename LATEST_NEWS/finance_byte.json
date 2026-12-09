@@ -1,238 +1,338 @@
 {
-  "count": 0,
+  "count": 1,
   "terms": {
     "Net Worth": [
       "What you own minus what you owe.",
       "Net Worth = Assets - Liabilities",
-      "Raj owns ₹10L and owes ₹4L, so his net worth is ₹6L."
+      "Raj owns ₹10L and owes ₹4L, so his net worth is ₹6L.",
+      "Negative net worth means debts exceed assets.",
+      "It measures financial health rather than monthly income."
     ],
     "Asset": [
-      "Anything you own that has monetary value.",
-      "Raj's flat, gold and savings are his assets."
+      "Anything you own that has economic value.",
+      "Raj's flat, gold and savings are his assets.",
+      "Assets may generate income or appreciate over time.",
+      "Liquid assets can be converted into cash quickly."
     ],
     "Liability": [
-      "Money you owe to others.",
-      "Raj's ₹4L home loan is a liability."
+      "A financial obligation you owe to others.",
+      "Raj's ₹4L home loan is a liability.",
+      "Liabilities reduce an individual's net worth.",
+      "They can be classified as short-term or long-term."
     ],
     "Cash Flow": [
       "Money moving in and out over a period.",
       "Net Cash Flow = Cash In - Cash Out",
-      "Raj earns ₹30,000 and spends ₹22,000 a month, so cash flow is +₹8,000."
+      "Raj earns ₹30,000 and spends ₹22,000, leaving ₹8,000.",
+      "Positive cash flow allows more saving and investing.",
+      "Negative cash flow can occur even in profitable businesses."
     ],
     "Budget": [
       "A plan for how to spend and save income.",
       "Savings = Income - Planned Expenses",
-      "Raj plans ₹12,000 for rent, ₹8,000 for food and ₹10,000 for savings."
+      "Raj allocates ₹12,000 to rent, ₹8,000 to food and ₹10,000 to savings.",
+      "The 50/30/20 rule divides income into needs, wants and savings.",
+      "Budgeting helps prevent overspending and unnecessary debt."
     ],
     "Emergency Fund": [
-      "Cash set aside for unexpected costs.",
-      "Target = 3 to 6 x monthly expenses",
-      "With ₹20,000 monthly expenses, Raj aims for ₹60,000 to ₹1.2L."
+      "Cash set aside for unexpected expenses.",
+      "Target = 3 to 6 x Monthly Essential Expenses",
+      "With ₹20,000 monthly expenses, Raj targets ₹60,000 to ₹1.2L.",
+      "It protects against job loss and unexpected medical bills.",
+      "It should be easily accessible and relatively low-risk."
     ],
     "Debt": [
       "Borrowed money that must be repaid, usually with interest.",
-      "Raj takes a ₹50,000 personal loan."
+      "Raj takes a ₹50,000 personal loan.",
+      "Secured debt requires collateral; unsecured debt does not.",
+      "Excessive debt can reduce financial flexibility."
     ],
     "Credit Score": [
-      "A 3-digit number showing how reliably you repay (300 to 900 in India).",
-      "Raj pays bills on time, so his score of 780 gets him cheaper loans."
+      "A number measuring creditworthiness, commonly ranging from 300 to 900 in India.",
+      "Raj's score of 780 may help him obtain cheaper loans.",
+      "Timely repayments generally improve credit scores.",
+      "Missed payments and high credit utilisation can lower scores."
     ],
     "Stock (Equity)": [
       "A share of ownership in a company.",
-      "Raj buys 10 shares of a company and owns a tiny part of it."
+      "Raj buys 10 shares and owns a tiny part of the company.",
+      "Returns come from price appreciation and dividends.",
+      "Stock prices fluctuate with performance and market sentiment."
     ],
     "Bond (Fixed Income)": [
-      "A loan you give to a government or company for regular interest.",
-      "Annual Interest = Face Value x Coupon Rate",
-      "Raj buys a ₹1,00,000 bond at 7% and gets ₹7,000 a year."
+      "A debt instrument through which investors lend money to governments or companies.",
+      "Annual Coupon = Face Value x Coupon Rate",
+      "A ₹1L bond at 7% pays ₹7,000 annually.",
+      "Bond prices generally fall when interest rates rise.",
+      "Corporate bonds carry the risk of issuer default."
     ],
     "Mutual Fund": [
-      "A pooled fund run by a manager that invests in many assets.",
-      "NAV = (Assets - Liabilities) ÷ Units",
-      "Raj puts ₹5,000 a month into a mutual fund SIP."
+      "A pooled investment fund that invests in multiple financial assets.",
+      "NAV = (Assets - Liabilities) ÷ Outstanding Units",
+      "Raj invests ₹5,000 monthly through a mutual fund SIP.",
+      "Expense ratios represent the annual cost of managing a fund.",
+      "Mutual funds offer diversification but not guaranteed returns."
     ],
     "ETF (Exchange-Traded Fund)": [
-      "A fund of many assets that trades on the stock exchange like a share.",
-      "Raj buys a Nifty 50 ETF through his demat account."
+      "An investment fund that trades on an exchange like a share.",
+      "Raj buys a Nifty 50 ETF through his demat account.",
+      "ETFs can track indices, commodities or market sectors.",
+      "They can be bought and sold throughout trading hours."
     ],
     "Index Fund": [
-      "A fund that copies a market index instead of picking stocks.",
-      "An index fund mirrors the Nifty 50, so it rises and falls with it."
+      "A fund designed to replicate the performance of a market index.",
+      "A Nifty 50 index fund follows the Nifty 50 benchmark.",
+      "Index funds generally have lower management costs.",
+      "Tracking error measures variation from benchmark performance."
     ],
     "Dividend": [
-      "A share of company profit paid to shareholders.",
+      "A distribution of company earnings or reserves to shareholders.",
       "Dividend Income = Dividend per Share x Shares Held",
-      "₹5 per share on 100 shares pays Raj ₹500."
+      "₹5 per share on 100 shares pays Raj ₹500.",
+      "Dividend Yield = Annual Dividend per Share ÷ Share Price x 100",
+      "Companies are not obligated to pay dividends regularly."
     ],
     "Capital Gain": [
-      "Profit from selling an asset for more than its purchase price.",
-      "Capital Gain = Selling Price - Purchase Price",
-      "Raj buys at ₹100 and sells at ₹130, a gain of ₹30 per share."
+      "Profit from selling an asset above its acquisition cost.",
+      "Basic Capital Gain = Selling Price - Purchase Price",
+      "Buying at ₹100 and selling at ₹130 gives a ₹30 gain before costs.",
+      "Capital gains may be classified as short-term or long-term.",
+      "Tax treatment depends on the asset and holding period."
     ],
     "Portfolio": [
-      "The full collection of your investments.",
-      "Raj holds stocks, bonds and gold, together his portfolio."
+      "The complete collection of your investments.",
+      "Raj holds stocks, bonds and gold in his portfolio.",
+      "Portfolio returns depend on individual asset performance and weights.",
+      "Rebalancing helps maintain the intended investment allocation."
     ],
     "Asset Allocation": [
-      "How you split money across asset types.",
-      "% in asset = Asset Value ÷ Total Portfolio x 100",
-      "Raj keeps 60% in stocks, 30% in bonds, 10% in gold."
+      "How investment capital is distributed across asset classes.",
+      "Asset Weight = Asset Value ÷ Portfolio Value x 100",
+      "Raj keeps 60% in stocks, 30% in bonds and 10% in gold.",
+      "Allocation determines much of a portfolio's risk and return.",
+      "It depends on financial goals, risk tolerance and time horizon."
     ],
     "Diversification": [
-      "Spreading money across many investments to reduce risk.",
-      "Raj owns 20 stocks across 5 sectors, so one bad stock hurts less."
+      "Spreading investments across multiple assets to reduce concentration risk.",
+      "Raj owns 20 stocks across five different sectors.",
+      "Investments with low correlation can reduce portfolio volatility.",
+      "Diversification reduces specific risks but cannot eliminate all losses."
     ],
     "Principal": [
       "The original amount borrowed or invested.",
-      "Raj deposits ₹1,00,000; that ₹1,00,000 is the principal."
+      "Raj deposits ₹1L, making ₹1L his initial principal.",
+      "Loan instalments often contain principal and interest components.",
+      "Reducing outstanding principal generally lowers future interest costs."
     ],
     "Interest Rate": [
       "The percentage charged or earned on money over time.",
       "Simple Interest = P x R x T ÷ 100",
-      "₹1,00,000 at 6% for 1 year earns ₹6,000."
+      "₹1L at 6% simple annual interest earns ₹6,000 in one year.",
+      "Interest rates may be fixed or floating.",
+      "Higher interest rates generally increase borrowing costs."
     ],
     "APR (Annual Percentage Rate)": [
-      "Yearly cost of borrowing, including fees, with no compounding.",
-      "APR = (Interest + Fees) ÷ Principal ÷ Years x 100",
-      "A ₹1L loan with ₹8,000 yearly interest and fees has an APR of 8%."
+      "The annualised cost of borrowing, including applicable fees.",
+      "APR helps compare the overall cost of different loans.",
+      "A ₹1L one-year loan with ₹8,000 in costs paid at maturity has an 8% annual borrowing cost.",
+      "APR may include processing fees and mandatory charges.",
+      "Repayment timing affects the APR of instalment loans."
     ],
     "APY (Annual Percentage Yield)": [
-      "Yearly return including compounding.",
-      "APY = (1 + r ÷ n)^n - 1",
-      "6% compounded monthly gives APY = (1 + 0.06 ÷ 12)^12 - 1 = 6.17%."
+      "The effective annual return after accounting for compounding.",
+      "APY = [(1 + r ÷ n)^n - 1] x 100, where r is a decimal annual rate.",
+      "6% compounded monthly produces an APY of approximately 6.17%.",
+      "More frequent compounding increases APY for a positive nominal rate.",
+      "APY helps compare deposits with different compounding frequencies."
     ],
     "Arbitrage": [
-      "Profiting from a price gap for the same asset in two markets.",
-      "Profit = Sell Price - Buy Price",
-      "Raj buys a share at ₹100 on one exchange and sells at ₹101 on another."
+      "Profiting from price differences for equivalent assets across markets.",
+      "Net Profit = Selling Price - Purchase Price - Transaction Costs",
+      "Raj buys at ₹100 on one exchange and sells at ₹101 on another.",
+      "Arbitrage opportunities usually disappear quickly.",
+      "Transaction costs and execution delays can eliminate profits."
     ],
     "Opportunity Cost": [
-      "The value of the best option you give up.",
-      "Opp. Cost = Return of Best Option Not Chosen - Return of Chosen Option",
-      "Raj keeps ₹1L idle instead of earning 7%, so he loses ₹7,000."
+      "The value of the best alternative you give up.",
+      "Opportunity Cost = Value of the Best Forgone Alternative",
+      "Keeping ₹1L idle instead of earning 7% sacrifices ₹7,000 annually.",
+      "It applies to decisions involving both money and time.",
+      "It represents a forgone benefit rather than an actual expense."
     ],
     "Leverage": [
-      "Using borrowed money to invest more.",
-      "Leverage = Total Assets ÷ Own Capital",
-      "Raj adds a ₹5L loan to ₹5L of his own, so leverage is 2x."
+      "Using borrowed money to increase investment exposure.",
+      "Financial Leverage = Total Assets ÷ Equity",
+      "Raj adds a ₹5L loan to ₹5L of his own, creating 2x leverage.",
+      "Leverage amplifies both potential gains and losses.",
+      "Excessive leverage increases financial and default risk."
     ],
     "Depreciation": [
-      "The fall in an asset's value over time.",
-      "Annual Depreciation = (Cost - Salvage Value) ÷ Useful Life",
-      "A ₹10L car with ₹2L resale value over 8 years loses ₹1L a year."
+      "Allocating a tangible asset's depreciable cost over its useful life.",
+      "Straight-Line Depreciation = (Cost - Salvage Value) ÷ Useful Life",
+      "A ₹10L car with ₹2L salvage value over eight years depreciates ₹1L annually.",
+      "Depreciation is a non-cash accounting expense.",
+      "It reduces the asset's carrying value on the balance sheet."
     ],
     "Yield": [
-      "Income an investment pays each year as a % of its price.",
+      "Annual investment income expressed as a percentage of its price.",
       "Yield = Annual Income ÷ Price x 100",
-      "A ₹100 share paying ₹4 a year has a 4% yield."
+      "A ₹100 share paying ₹4 annually has a 4% dividend yield.",
+      "Yield differs from total return, which includes price changes.",
+      "An unusually high yield may indicate higher investment risk."
     ],
     "ROI (Return on Investment)": [
-      "Profit as a percentage of the amount invested.",
-      "ROI = (Gain - Cost) ÷ Cost x 100",
-      "Raj invests ₹50,000 and sells for ₹60,000, so ROI = 20%."
+      "Profit expressed as a percentage of the amount invested.",
+      "ROI = Net Profit ÷ Investment Cost x 100",
+      "Raj invests ₹50,000 and sells for ₹60,000, earning a 20% ROI before costs.",
+      "ROI can compare the profitability of different investments.",
+      "Basic ROI does not account for investment duration."
     ],
     "Bull Market": [
-      "A period of rising prices, usually a 20%+ rise from a low.",
-      "The Sensex climbs for 18 months and investors feel confident."
+      "A sustained period of rising market prices.",
+      "A rise of 20% from a recent low is a common benchmark.",
+      "The Sensex climbs for 18 months as investor confidence improves.",
+      "Bull markets often accompany economic growth.",
+      "Optimism can sometimes push valuations beyond fundamentals."
     ],
     "Bear Market": [
-      "A period of falling prices, usually a 20%+ drop from a high.",
-      "Decline % = (Peak - Current) ÷ Peak x 100",
-      "An index falls from 20,000 to 15,000, a 25% drop."
+      "A sustained period of falling market prices.",
+      "Decline % = (Peak - Current Value) ÷ Peak x 100",
+      "An index falling from 20,000 to 15,000 declines by 25%.",
+      "A decline of 20% from a recent peak is a common benchmark.",
+      "Bear markets often involve pessimism and reduced risk appetite."
     ],
     "Volatility": [
-      "How sharply and quickly prices move up and down.",
-      "Measured by standard deviation of returns",
-      "A stock jumping ±5% daily is more volatile than one moving ±1%."
+      "The degree to which investment prices fluctuate over time.",
+      "It is commonly measured using the standard deviation of returns.",
+      "A stock moving ±5% daily is more volatile than one moving ±1%.",
+      "Higher volatility indicates greater price uncertainty.",
+      "Volatility measures both upward and downward price movements."
     ],
     "Liquidity": [
-      "How quickly an asset turns into cash without losing value.",
-      "Current Ratio = Current Assets ÷ Current Liabilities",
-      "Savings are highly liquid; a plot of land is not."
+      "How easily an asset can be converted into cash without significant loss.",
+      "Savings are highly liquid, while land is relatively illiquid.",
+      "Highly liquid markets generally have narrower bid-ask spreads.",
+      "Low liquidity can make selling difficult during market stress."
     ],
     "Recession": [
-      "A significant, lasting fall in economic activity, often 2 quarters of negative GDP.",
-      "GDP shrinks two quarters in a row and job losses rise."
+      "A significant and sustained decline in economic activity.",
+      "Two consecutive quarters of falling real GDP are a common rule of thumb.",
+      "Unemployment often rises while consumer spending falls.",
+      "Central banks may lower interest rates to stimulate recovery."
     ],
     "GDP (Gross Domestic Product)": [
-      "Total value of goods and services a country produces in a year.",
+      "The value of final goods and services produced within a country over a period.",
       "GDP = C + I + G + (X - M)",
-      "Consumption, investment, government spending and net exports add up to GDP."
+      "It includes consumption, investment, government spending and net exports.",
+      "Real GDP adjusts for changes in price levels.",
+      "GDP growth indicates changes in economic output."
     ],
     "Central Bank": [
-      "The national bank that manages currency, interest rates and money supply.",
-      "The Reserve Bank of India (RBI) is India's central bank."
+      "An institution responsible for monetary policy and monetary stability.",
+      "The Reserve Bank of India is India's central bank.",
+      "Central banks influence interest rates and money supply.",
+      "They help maintain financial stability and manage inflation."
     ],
     "Federal Reserve (The Fed)": [
-      "The central bank of the United States.",
-      "When the Fed raises rates, global markets often react."
+      "The central banking system of the United States.",
+      "When the Fed raises interest rates, global markets often react.",
+      "Its monetary policy aims at price stability and maximum employment.",
+      "Fed decisions influence the US dollar and global capital flows."
     ],
     "Monetary Policy": [
-      "Central bank actions on interest rates and money supply to steer the economy.",
-      "The RBI cuts the repo rate to make loans cheaper and boost spending."
+      "Central bank actions that influence interest rates and monetary conditions.",
+      "The RBI may cut the repo rate to encourage borrowing and spending.",
+      "Expansionary policy aims to stimulate economic activity.",
+      "Contractionary policy aims to control excessive inflation."
     ],
     "Fiscal Policy": [
-      "Government decisions on taxes and spending to steer the economy.",
-      "Budget Deficit = Spending - Tax Revenue",
-      "The government lowers income tax and spends more on roads."
+      "Government decisions on taxation and public spending.",
+      "Fiscal Deficit = Total Expenditure - Receipts Excluding Borrowings",
+      "The government reduces taxes and increases infrastructure spending.",
+      "Expansionary fiscal policy can increase aggregate demand.",
+      "Persistent deficits may increase public debt."
     ],
     "Revenue (Top Line)": [
-      "Total money a company earns from sales before any costs.",
-      "Revenue = Price x Units Sold",
-      "A shop sells 1,000 shirts at ₹500, so revenue is ₹5,00,000."
+      "Income generated from business activities before deducting expenses.",
+      "Sales Revenue = Price x Units Sold",
+      "Selling 1,000 shirts at ₹500 generates ₹5L in revenue.",
+      "Revenue growth indicates expansion in business activity.",
+      "Higher revenue does not necessarily mean higher profit."
     ],
     "Net Income (Bottom Line)": [
-      "Profit left after all expenses, interest and taxes.",
-      "Net Income = Revenue - All Expenses - Taxes",
-      "Revenue ₹5L minus ₹4.2L of costs and tax leaves ₹80,000."
+      "Profit remaining after expenses, interest and taxes.",
+      "Net Income = Total Income - Total Expenses",
+      "Revenue of ₹5L minus ₹4.2L in expenses leaves ₹80,000.",
+      "Positive net income indicates accounting profitability.",
+      "Net income may differ from actual cash generated."
     ],
     "Profit Margin": [
-      "Net income as a percentage of revenue.",
-      "Margin = Net Income ÷ Revenue x 100",
-      "₹80,000 on ₹5,00,000 revenue is a 16% margin."
+      "Profit expressed as a percentage of revenue.",
+      "Net Profit Margin = Net Income ÷ Revenue x 100",
+      "₹80,000 profit on ₹5L revenue gives a 16% margin.",
+      "Higher margins generally indicate stronger profitability.",
+      "Margins are best compared among businesses in similar industries."
     ],
     "Balance Sheet": [
-      "Snapshot of what a company owns, owes and its owners' stake on one date.",
+      "A snapshot of a company's assets, liabilities and equity on a specific date.",
       "Assets = Liabilities + Equity",
-      "Assets ₹10Cr = Liabilities ₹4Cr + Equity ₹6Cr."
+      "Assets of ₹10Cr equal liabilities of ₹4Cr plus equity of ₹6Cr.",
+      "It helps assess financial strength and solvency.",
+      "Unlike an income statement, it represents a specific point in time."
     ],
     "Income Statement": [
-      "Report of revenue, expenses and profit over a period.",
-      "Net Income = Revenue - Expenses",
-      "A quarterly statement shows sales, costs and the resulting profit."
+      "A report of revenue, expenses and profit over a period.",
+      "Net Income = Total Income - Total Expenses",
+      "A quarterly statement shows sales, costs and resulting profit.",
+      "It helps evaluate operating performance and profitability.",
+      "It is also called a profit and loss statement."
     ],
     "Cash Flow Statement": [
-      "Report of actual cash in and out from operating, investing and financing activities.",
-      "Net Cash = Operating + Investing + Financing",
-      "A firm is profitable on paper but shows low cash because customers pay late."
+      "A report of actual cash inflows and outflows during a period.",
+      "Net Cash Flow = Operating + Investing + Financing Cash Flows",
+      "A profitable firm may have low cash flow if customers pay late.",
+      "Operating cash flow reflects cash generated by core business activities.",
+      "It helps assess liquidity and the ability to meet obligations."
     ],
     "Valuation": [
-      "The estimated worth of a company or asset.",
+      "The estimated economic worth of a company or asset.",
       "P/E = Share Price ÷ Earnings per Share",
-      "A ₹200 share with ₹10 EPS has a P/E of 20."
+      "A ₹200 share with ₹10 EPS has a P/E ratio of 20.",
+      "Common methods include discounted cash flow and comparable company analysis.",
+      "A low valuation multiple does not necessarily mean a stock is undervalued."
     ],
     "IPO (Initial Public Offering)": [
-      "A company's first sale of shares to the public.",
-      "A startup lists on the NSE and the public can buy its shares for the first time."
+      "A company's first offering of shares to the public.",
+      "A startup lists on the NSE, allowing public investors to buy its shares.",
+      "Fresh share issuance can help companies raise expansion capital.",
+      "Listing prices may be above or below the IPO issue price."
     ],
     "Risk Tolerance": [
-      "How much loss you can handle emotionally and financially.",
-      "Raj loses sleep if his portfolio falls 10%, so he prefers safer assets."
+      "The willingness and ability to withstand investment losses.",
+      "Raj feels uncomfortable when his portfolio falls by 10%.",
+      "It depends on financial stability, goals and personal preferences.",
+      "Risk tolerance influences suitable investment choices."
     ],
     "Time Horizon": [
-      "How long you plan to keep money invested before needing it.",
-      "Horizon = Goal Year - Current Year",
-      "Saving for a house in 2036 gives Raj a 10-year horizon."
+      "How long you plan to invest before needing the money.",
+      "Time Horizon = Goal Year - Current Year",
+      "Saving for a house in 2036 from 2026 gives a 10-year horizon.",
+      "Longer horizons generally allow more time to recover from market declines.",
+      "Shorter horizons increase the importance of liquidity."
     ],
     "Working Capital": [
-      "Funds available for a company's day-to-day operations.",
+      "A measure of resources available for day-to-day business operations.",
       "Working Capital = Current Assets - Current Liabilities",
-      "₹8L current assets minus ₹5L current liabilities is ₹3L."
+      "₹8L in current assets minus ₹5L in current liabilities gives ₹3L.",
+      "It helps assess a company's short-term financial position.",
+      "Insufficient working capital can disrupt business operations."
     ],
     "Amortization": [
-      "Paying off a loan in regular instalments, or spreading an intangible asset's cost over time.",
+      "Repaying a loan gradually or allocating an intangible asset's cost over time.",
       "EMI = P x r x (1+r)^n ÷ ((1+r)^n - 1)",
-      "Raj repays his home loan through fixed monthly EMIs."
+      "Raj repays his home loan through fixed monthly EMIs.",
+      "In standard fixed-rate loans, the interest component generally decreases over time.",
+      "An amortization schedule separates principal and interest payments."
     ]
   }
 }
