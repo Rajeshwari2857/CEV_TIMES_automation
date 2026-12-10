@@ -11,7 +11,7 @@ losers_url = 'https://www.moneycontrol.com/stocks/market-stats/top-losers-nse'
 
 
 @app.route('/posts')
-def home():
+def posts():
     gainers = views.read_from_csv('POSTS/files/gainers.csv')
     losers = views.read_from_csv('POSTS/files/losers.csv')
     indices = views.read_from_csv('POSTS/files/indices.csv')
@@ -39,10 +39,12 @@ def home():
 @app.route('/posts/update-market-data')
 def update_market_data_button():
     views.update_market_data()
-    main.generate_daily_news()
     main.update_finance_byte()
 
-    return redirect(url_for('home'))
+    data = main.generate_daily_news()
+    headlines = data['headlines']
+
+    return render_template('posts.html', **headlines)
 
 
 @app.route('/latest-news', methods=['GET', 'POST'])

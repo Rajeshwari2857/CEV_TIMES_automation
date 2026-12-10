@@ -25,7 +25,7 @@ FINANCE_BYTE_DATE_FILE = os.path.join(DATA_DIR, 'last_finance_update.txt')
 FINANCE_WARNING_COUNT = 48
 
 # change the term every 24 hours
-GOTO_NEXT_TERM = True 
+GOTO_NEXT_TERM = False 
 
 os.makedirs(DATA_DIR, exist_ok=True)
 load_dotenv()
