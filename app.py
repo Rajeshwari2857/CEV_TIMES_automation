@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
-from POSTS import views
+from flask import Flask, render_template, request, redirect, url_for, send_file
+from POSTS import views, download
 from LATEST_NEWS import main 
 from pathlib import Path
 import os, datetime, json
+from io import BytesIO
 
 app = Flask(__name__)
 
@@ -42,11 +43,27 @@ def update_market_data_button():
     main.update_finance_byte()
 
     data = main.generate_daily_news()
-    headlines = data['headlines']
-
+    headlines = data
     return render_template('posts.html', **headlines)
 
 
+@app.route('/posts/download')
+def download_post():
+
+    poster_url = url_for('posts', _external=True)
+
+    image = download.capture_poster(poster_url)
+
+    date = datetime.date.today().strftime("%d %B %Y")
+
+    return send_file(
+        BytesIO(image),
+        mimetype="image/png",
+        as_attachment=True,
+        download_name=f"CEV_Times_{date}.png"
+    )
+    
+    
 @app.route('/latest-news', methods=['GET', 'POST'])
 def latest_news():
     data = {
@@ -64,4 +81,4 @@ def latest_news():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, threaded=True)

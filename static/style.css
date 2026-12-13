@@ -99,9 +99,12 @@ body {
 }
 
 .mast-art img {
-    width: 500px;
-    height: 500px;
+    
+    width: 230px;
+    height: auto;
+    object-fit: contain;
     transform: scale(1.5);
+
 }
 
 .mast-title{text-align:center}
@@ -375,8 +378,8 @@ body {
   height:30px;
   border-radius:50%;
   color:#fff;
-  display:grid;
-  place-items:center;
+  text-align: center;
+  line-height: 30px;
   font-size:17px;
   font-weight:600
 }

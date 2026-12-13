@@ -43,9 +43,15 @@
 </head>
 <body>
 
-<a class="admin" href="{{ url_for('update_market_data_button') }}">Update</a>
+<a class="admin" href="{{ url_for('update_market_data_button') }}">
+  Update
+</a>
 
-<main class="poster" id="poster">
+<a class="admin"  href="{{ url_for('download_post') }}">
+    Download PNG
+</a>
+
+<main class="poster" id="poster" data-date="{{ date }}">
 
   <!-- MASTHEAD (static) -->
   <header class="masthead">
