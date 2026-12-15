@@ -1,9 +1,9 @@
 from flask import Flask, render_template, request, redirect, url_for, send_file
 from POSTS import views
 from LATEST_NEWS import main 
-from pathlib import Path
-import os, datetime, time
+import datetime, time
 from io import BytesIO
+from concurrent.futures import ThreadPoolExecutor
 
 
 app = Flask(__name__)
@@ -48,20 +48,21 @@ def update_market_data_button():
 
     start = time.perf_counter()
 
-    views.update_market_data()
+    # Threading allows parallelish=m of code, since extracting market data and summarising news bulletins are two separate functions, they can run parallel instead of one after another
+    with ThreadPoolExecutor(max_workers=2) as executor:
 
-    print("Market data:", time.perf_counter() - start)
+        market_task = executor.submit(views.update_market_data)
+        # submits the data to ThreadPoolExecutor
+        news_task = executor.submit(main.generate_daily_news)
+        # since we are passing the functions directly to the executor, instead of calling them, we dont use parenthesis
 
-    news_start = time.perf_counter()
+        market_task.result()
+        news_task.result()
 
-    main.generate_daily_news()
-
-    print("Daily news:", time.perf_counter() - news_start)
-
-    print("Total time:", time.perf_counter() - start)
+    print(f"Total update time: {time.perf_counter() - start:.2f}s")
 
     return redirect(url_for('posts'))
-    # using render would require to pass all the data again
+    # using render would require to pass all the data again in the form of dictionary the way we did for posts function
 
 
 @app.route('/posts/download')

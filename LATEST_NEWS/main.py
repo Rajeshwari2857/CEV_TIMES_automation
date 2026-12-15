@@ -493,9 +493,6 @@ def generate_daily_news():
         national_articles, international_articles
     )
     
-    print("Bulletin return type:", type(bulletin).__name__)
-    print("Bulletin returned:", repr(bulletin)[:1500])
-
     if isinstance(bulletin, dict):
         result["bulletin"] = bulletin
 

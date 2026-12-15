@@ -23,8 +23,7 @@ i {
 }
 /* <i> is italic by default */
 
-/* FIX: no justify-content:center on an overflowing flex row (it clips the left edge, unscrollable). 
-Auto margins on the poster centre it safely. */
+/* BUTTONS */
 body {
   background:#d9d6ce; 
   display:flex;
