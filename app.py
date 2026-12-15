@@ -48,7 +48,7 @@ def update_market_data_button():
 
     start = time.perf_counter()
 
-    # Threading allows parallelish=m of code, since extracting market data and summarising news bulletins are two separate functions, they can run parallel instead of one after another
+    # Threading allows parallelism of code, since extracting market data and summarising news bulletins are two separate functions, they can run parallel instead of one after another
     with ThreadPoolExecutor(max_workers=2) as executor:
 
         market_task = executor.submit(views.update_market_data)
@@ -84,16 +84,23 @@ def download_post():
     
 @app.route('/latest-news', methods=['GET', 'POST'])
 def latest_news():
-    data = {
-        "business_headlines": [],
-        "two_national_headlines": [],
-        "world_headlines": [],
-        "bulletin": {},
-        "error_message": None
-    }
+    
+    selected = main.read_json_file(
+        main.SELECTION_BACKUP_FILE
+    ) or {}
 
+    national = selected.get("selected_national_headlines", [])
+    
+    data = {
+        "business_headlines": national,
+        "two_national_headlines": main.get_two_national_headlines(national),
+        "world_headlines": selected.get("selected_international_headlines", []),
+        "bulletin": main.read_json_file(main.BULLETIN_FILE) or {},
+        "error_message" : None,
+    }
+    
     if request.method == 'POST':
-        data = main.generate_daily_news()
+        result = main.generate_daily_news()
 
     return render_template("latest_news.html", **data)
 
