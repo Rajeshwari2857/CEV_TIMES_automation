@@ -2,8 +2,9 @@ from flask import Flask, render_template, request, redirect, url_for, send_file
 from POSTS import views
 from LATEST_NEWS import main 
 from pathlib import Path
-import os, datetime, json
+import os, datetime, time
 from io import BytesIO
+
 
 app = Flask(__name__)
 
@@ -44,11 +45,22 @@ def posts():
 # update button to manually update the market data
 @app.route('/posts/update-market-data')
 def update_market_data_button():
+
+    start = time.perf_counter()
+
     views.update_market_data()
-    main.update_finance_byte()
+
+    print("Market data:", time.perf_counter() - start)
+
+    news_start = time.perf_counter()
+
     main.generate_daily_news()
-    
-    return redirect(url_for('posts')) 
+
+    print("Daily news:", time.perf_counter() - news_start)
+
+    print("Total time:", time.perf_counter() - start)
+
+    return redirect(url_for('posts'))
     # using render would require to pass all the data again
 
 

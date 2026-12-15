@@ -28,7 +28,38 @@ Auto margins on the poster centre it safely. */
 body {
   background:#d9d6ce; 
   display:flex;
-  padding:24px
+  flex-direction: column;
+  align-items: flex-start;
+  padding:24px;
+  gap: 16px;
+}
+
+.admin-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex;
+    padding: 10px 20px;
+    background: var(--ink);
+    color: white;
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin:hover {
+    background: var(--green);
 }
 
 /* POSTER: fixed width so PNG export is consistent; flex:none stops it shrinking */

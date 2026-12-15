@@ -43,13 +43,15 @@
 </head>
 <body>
 
-<a class="admin" href="{{ url_for('download_post') }}">
-    Download PNG
-</a>
+<div class="admin-controls">
+  <a class="admin" href="{{ url_for('download_post') }}">
+      Download PNG
+  </a>
 
-<a class="admin" href="{{ url_for('update_market_data_button') }}">
-    Update
-</a>
+  <a class="admin" href="{{ url_for('update_market_data_button') }}">
+      Update
+  </a>
+<div>
 
 <main class="poster" id="poster" data-date="{{ date }}">
 

@@ -520,11 +520,7 @@ def retry_summarization_from_backup():
     
     if bulletin_text is None:
         print('Summarization failed again.')
-        
-    else:
-        print('\n--- FINAL BULLETIN ---')
-        print(bulletin_text)
-        
+
     return bulletin_text
 
 
