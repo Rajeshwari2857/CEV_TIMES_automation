@@ -43,9 +43,17 @@
 </head>
 <body>
 
-<a class="admin" href="{{ url_for('update_market_data_button') }}">Update</a>
+<div class="admin-controls">
+  <a class="admin" href="{{ url_for('download_post') }}">
+      Download PNG
+  </a>
 
-<main class="poster" id="poster">
+  <a class="admin" href="{{ url_for('update_market_data_button') }}">
+      Update
+  </a>
+<div>
+
+<main class="poster" id="poster" data-date="{{ date }}">
 
   <!-- MASTHEAD (static) -->
   <header class="masthead">
@@ -58,7 +66,6 @@
     </div>
     <div class="logo">
       <div class="logo-circle">
-        <!-- <img src="{{ url_for('static', filename='logo.png') }}" alt=""> -->
         CEV<br>TIMES
       </div>
       <small>LEARN • DISCUSS • GROW</small>
@@ -67,7 +74,9 @@
 
   <!-- DATE BAR -->
   <div class="datebar">
-    <div class="date">📅 {{ date }}</div>
+    <div class="date">
+      <img src="{{ url_for('static', filename='images/calendar.svg') }}" alt=""> 
+       {{ date }}</div>
     <div class="label">Daily Market Snapshot</div>
   </div>
 
@@ -76,30 +85,38 @@
     <div class="pill">Market Update</div>
 
     {% for index in indices[:2] %}
-      {% set up = not ('-' in index.change|string or '−' in index.change|string) %}
-      {% set sp = split(index.change, index.price, up)|trim %}
-      
-    <div class="index{{ '' if up else ' down' }}">
-      <div class="ring">
-        {{ '📈' if loop.first else '🏢' }}
-      </div>
 
-      <div>
-        <h3>{{ index.name }}</h3>
-        <div class="value">
-          {{ fmt(index.price) }}
+        {% set up = not ('-' in index.change|string or '−' in index.change|string) %}
+        {% set sp = split(index.change, index.price, up)|trim %}
+
+        <div class="index{{ '' if up else ' down' }}">
+
+            <div class="ring">
+                {% if loop.first %}
+                    <img src="{{ url_for('static', filename='images/graph.png') }}" alt="">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/buildings.svg') }}" alt="">
+                {% endif %}
+            </div>
+
+            <div>
+                <h3>{{ index.name }}</h3>
+
+                <div class="value">
+                    {{ fmt(index.price) }}
+                </div>
+
+                <div class="change">
+                    {{ '▲' if up else '▼' }}
+                    {{ sp.split('|')[0] }}
+                    ({{ '+' if up else '−' }}{{ sp.split('|')[1] }}%)
+                </div>
+            </div>
+
         </div>
 
-        <div class="change">
-          {{ '▲' if up else '▼' }} 
-          {{ sp.split('|')[0] }} 
-          ({{ '+' if up else '−' }}{{ sp.split('|')[1] }}%)
-        </div>
-      </div>
-      
-    </div>
     {% endfor %}
-  </section>
+</section>
 
   <!-- GAINERS & LOSERS -->
   <section class="movers">
@@ -115,7 +132,7 @@
 
   <!-- HEADLINES -->
   <section class="box headlines">
-     <div class="slot"><img src="{{ url_for('static', filename='images/Newspaper.png') }}" alt="">
+     <div class="slot-book"><img src="{{ url_for('static', filename='images/Newspaper.png') }}" alt="">
     </div> 
     <div class="copy">
       <h2>Headlines</h2>
@@ -125,7 +142,7 @@
         {% endfor %}
       </ul>
     </div>
-    <div class="slot">
+    <div class="slot-bull">
       <img src="{{ url_for('static', filename='images/Bull.png') }}" alt="">
     </div>
   </section>
@@ -148,9 +165,8 @@
       </ul>
       {% endif %}
     </div>
-    <div class="slot">
-      <!-- <img src="{{ url_for('static', filename='byte-art.png') }}" alt=""> -->
-        TOPIC<br>ILLUSTRATION
+    <div class="slot-bull">
+      <img src="{{ url_for('static', filename='images/jar_of_coins.png') }}" alt=""> 
     </div>
   </section>
 

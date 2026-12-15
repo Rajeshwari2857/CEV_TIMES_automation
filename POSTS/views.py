@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime
 import yfinance as yf
 from LATEST_NEWS import main
+from playwright.sync_api import sync_playwright
 
 views = Flask(__name__, template_folder='../templates')
 
@@ -86,11 +87,6 @@ def update_market_data():
     
     # in case the scraping fails, previously collected data shouldnt be destroyed
     if indices:
-        print("Indices:", indices)
-        print("Type:", type(indices))
-        print("Element types:", [type(item) for item in indices])
-        print("Indices:", repr(indices))
-        print("Indices type:", type(indices))
         save_to_csv(indices, FILES_DIR / "indices.csv")
     else:
         print("Indices update failed. Previous data retained.")
@@ -109,6 +105,17 @@ def read_from_csv(filename):
             
     return companies
     
+    
+def read_from_json(filename):
+    try:   
+        with open(filename, 'r', newline='', encoding='utf-8') as file:
+            data = main.json.load(file)
+            
+    except (OSError, main.json.JSONDecodeError) as e:
+        print(f"Could not read {filename}: {e}")
+        
+    return data
+
     
 def nifty_and_sensex():
     indices = []
@@ -141,9 +148,39 @@ def nifty_and_sensex():
         except Exception as e:
             print("Indices scrape failed:", e)
 
-    print("Freshly scraped indices:", indices)
     return indices
 
+
+def capture_poster(url):
+
+    with sync_playwright() as p:
+
+        browser = p.chromium.launch(headless=True)
+
+        try:
+            page = browser.new_page(
+                viewport={"width": 1400, "height": 2000},
+                device_scale_factor=2
+            )
+
+            page.goto(url, wait_until="load")
+            # goes to posts webpage and waits for the page's load event
+
+            page.evaluate("document.fonts.ready")
+            # executes js inside chromium and waits for custom fonts to finish loading
+
+            poster = page.locator("#poster")
+            # locates the html element with id="poster"
+
+            image = poster.screenshot(type="png")
+            # takes a ss of tht particular element
+            # stored as bytes in server rather than a file on server in a variable image
+
+            return image
+
+        finally:
+            browser.close()
+            
 
 def save_to_csv(companies, filename):
     with open(filename, 'w', newline='', encoding='utf-8') as file:

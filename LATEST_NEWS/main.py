@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 import requests, time, random, json, os
 from google import genai
 from google.genai import types
+from itertools import islice
+from datetime import date
 
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'}
@@ -17,6 +19,14 @@ DATA_DIR = os.path.join(BASE_DIR, 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
 SELECTION_BACKUP_FILE = os.path.join(DATA_DIR, 'selected_headlines_backup.json')
 FETCHED_ARTICLES_BACKUP_FILE = os.path.join(DATA_DIR, 'fetched_articles_backup.json')
+FINANCE_BYTE_SOURCE_FILE = os.path.join(BASE_DIR, 'finance_byte.json')
+DAILY_FINANCE_BYTE_FILE = os.path.join(DATA_DIR, 'daily_finance_byte.json')
+FINANCE_BYTE_DATE_FILE = os.path.join(DATA_DIR, 'last_finance_update.txt')
+FINANCE_WARNING_COUNT = 48
+BULLETIN_FILE = os.path.join(DATA_DIR, 'bulletin.json')
+
+# change the term every 24 hours
+GOTO_NEXT_TERM = False 
 
 os.makedirs(DATA_DIR, exist_ok=True)
 load_dotenv()
@@ -330,14 +340,100 @@ structure. Do not wrap the output in JSON or markdown code blocks.
     return call_with_retry(do_call, max_retries=8, backoff_seconds=10)
 
 
+def read_json_file(path):
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def write_json_file(path, data):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def read_last_finance_update():
+    if not os.path.exists(FINANCE_BYTE_DATE_FILE):
+        return None
+
+    with open(FINANCE_BYTE_DATE_FILE, 'r', encoding='utf-8') as f:
+        return f.read().strip()
+
+
+def update_finance_byte():
+    source = read_json_file(FINANCE_BYTE_SOURCE_FILE)
+    daily = read_json_file(DAILY_FINANCE_BYTE_FILE)
+
+    if not isinstance(source, dict) or not isinstance(source.get('terms'), dict):
+        print('finance_byte.json is missing or invalid - finance byte not updated')
+        return daily or {}
+
+    terms = source['terms']
+    count = source.get('count', 0)
+    today = date.today().isoformat()
+    last_date = read_last_finance_update()
+    should_advance = GOTO_NEXT_TERM and last_date != today
+
+    if count == FINANCE_WARNING_COUNT:
+        print('WARNING: TERMS ABOUT TO GET OVER')
+
+    if not should_advance and daily:
+        return daily
+
+    index = count
+    if not should_advance and last_date == today and count > 0:
+        index = count - 1
+
+    try:
+        key, value = next(islice(terms.items(), index, index + 1))
+
+    except StopIteration:
+        print('WARNING: ALL TERMS HAVE BEEN USED UP')
+        return daily or {}
+
+    daily = {key: value}
+    write_json_file(DAILY_FINANCE_BYTE_FILE, daily)
+
+    if should_advance:
+        source['count'] = count + 1
+        write_json_file(FINANCE_BYTE_SOURCE_FILE, source)
+
+        with open(FINANCE_BYTE_DATE_FILE, 'w', encoding='utf-8') as f:
+            f.write(today)
+
+    return daily
+
+
+def get_financial_byte():
+    finance_byte = read_json_file(DAILY_FINANCE_BYTE_FILE)
+    
+    if not isinstance(finance_byte, dict):
+        return {}
+    
+    for term, details in finance_byte.items():
+        if isinstance(details, list) and details:
+            return {
+                "term": term,
+                "definition": details[0],
+                "points": details[1:],
+            }
+    
+    return {}
+
+
 def generate_daily_news():
     result = {
         "business_headlines": [],
         "two_national_headlines": [],
         "world_headlines": [],
+        "finance_byte": {},
         "bulletin": {},
         "error_message": None
     }
+
+    result["finance_byte"] = update_finance_byte()
 
     # Load saved selection or scrape fresh headlines.
     if USE_SELECTION_BACKUP and os.path.exists(SELECTION_BACKUP_FILE):
@@ -406,6 +502,7 @@ def generate_daily_news():
     print("National articles fetched:", len(national_articles))
     print("International articles fetched:", len(international_articles))
 
+    
     if isinstance(bulletin, dict):
         result["bulletin"] = bulletin
 
@@ -426,7 +523,12 @@ def generate_daily_news():
         result["error_message"] = (
             "The summaries could not be generated. Please try again."
         )
+        
+    if result["bulletin"] and not result["error_message"]:
+        write_json_file(BULLETIN_FILE, result)
+        
     return result
+
 
 
 def retry_summarization_from_backup():
@@ -440,9 +542,11 @@ def retry_summarization_from_backup():
     
     if bulletin_text is None:
         print('Summarization failed again.')
-        
-    else:
-        print('\n--- FINAL BULLETIN ---')
-        print(bulletin_text)
-        
+
     return bulletin_text
+
+
+if __name__ == '__main__':
+    output = generate_daily_news()
+    print('\n--- DAILY NEWS RESULT ---')
+    print(json.dumps(output, indent=2, ensure_ascii=False))
