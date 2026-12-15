@@ -23,7 +23,6 @@ FINANCE_BYTE_SOURCE_FILE = os.path.join(BASE_DIR, 'finance_byte.json')
 DAILY_FINANCE_BYTE_FILE = os.path.join(DATA_DIR, 'daily_finance_byte.json')
 FINANCE_BYTE_DATE_FILE = os.path.join(DATA_DIR, 'last_finance_update.txt')
 FINANCE_WARNING_COUNT = 48
-BULLETIN_FILE = os.path.join(DATA_DIR, 'bulletin.json')
 
 # change the term every 24 hours
 GOTO_NEXT_TERM = False 
@@ -505,12 +504,7 @@ def generate_daily_news():
         result["error_message"] = (
             "The summaries could not be generated. Please try again."
         )
-        
-    if result["bulletin"] and not result["error_message"]:
-        write_json_file(BULLETIN_FILE, result)
-        
     return result
-
 
 def retry_summarization_from_backup():
     with open(FETCHED_ARTICLES_BACKUP_FILE, 'r') as f:
