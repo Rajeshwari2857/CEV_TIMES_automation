@@ -192,16 +192,19 @@ of 12 words or fewer, drawn from the selected headlines, mixing national and int
             model=model, 
             contents=[
                 instructions, 
-                'Here is the BUSINESS headlines JSON:', 
+                'Here are the national articles:', 
                 json.dumps(business_headlines), 
-                'Here is the WORLD headlines JSON:', 
+                'Here are the international articles:', 
                 json.dumps(world_headlines[:WORLD_HEADLINES_TO_SEND])
                 ], 
             
             config=types.GenerateContentConfig(
-                response_mime_type='application/json'
+                response_mime_type='text/plain'
             ))
         
+        if not response.text or not response.text.strip():
+            raise ValueError("Gemini returned an empty bulletin")
+
         return json.loads(response.text)
     
     return call_with_retry(do_call, max_retries=8, backoff_seconds=10)
@@ -322,7 +325,7 @@ structure. Do not wrap the output in JSON or markdown code blocks.
             config=types.GenerateContentConfig(
                 response_mime_type='application/json'
             ))
-        return json.loads(response.text)
+        return response.text
 
     return call_with_retry(do_call, max_retries=8, backoff_seconds=10)
 
@@ -400,6 +403,8 @@ def generate_daily_news():
     
     print("Bulletin return type:", type(bulletin).__name__)
     print("Bulletin returned:", repr(bulletin)[:1500])
+    print("National articles fetched:", len(national_articles))
+    print("International articles fetched:", len(international_articles))
 
     if isinstance(bulletin, dict):
         result["bulletin"] = bulletin
@@ -408,11 +413,21 @@ def generate_daily_news():
         result["bulletin"] = {
             "Generated Bulletin": bulletin
         }
+        
+    # checks if gemini gave a list of news instead of dict, if the length of tht list is one, then it is stored in the form of dicti in result["bulletin"]
+    elif (
+        isinstance(bulletin, list)
+        and len(bulletin) == 1
+        and isinstance(bulletin[0], dict)
+    ):
+        result["bulletin"] = bulletin[0]
+
     else:
         result["error_message"] = (
             "The summaries could not be generated. Please try again."
         )
     return result
+
 
 def retry_summarization_from_backup():
     with open(FETCHED_ARTICLES_BACKUP_FILE, 'r') as f:
