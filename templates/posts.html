@@ -43,12 +43,12 @@
 </head>
 <body>
 
-<a class="admin" href="{{ url_for('update_market_data_button') }}">
-  Update
+<a class="admin" href="{{ url_for('download_post') }}">
+    Download PNG
 </a>
 
-<a class="admin"  href="{{ url_for('download_post') }}">
-    Download PNG
+<a class="admin" href="{{ url_for('update_market_data_button') }}">
+    Update
 </a>
 
 <main class="poster" id="poster" data-date="{{ date }}">
@@ -64,7 +64,6 @@
     </div>
     <div class="logo">
       <div class="logo-circle">
-        <!-- <img src="{{ url_for('static', filename='logo.png') }}" alt=""> -->
         CEV<br>TIMES
       </div>
       <small>LEARN • DISCUSS • GROW</small>
@@ -73,7 +72,9 @@
 
   <!-- DATE BAR -->
   <div class="datebar">
-    <div class="date">📅 {{ date }}</div>
+    <div class="date">
+      <img src="{{ url_for('static', filename='images/calendar.svg') }}" alt=""> 
+       {{ date }}</div>
     <div class="label">Daily Market Snapshot</div>
   </div>
 
@@ -82,30 +83,38 @@
     <div class="pill">Market Update</div>
 
     {% for index in indices[:2] %}
-      {% set up = not ('-' in index.change|string or '−' in index.change|string) %}
-      {% set sp = split(index.change, index.price, up)|trim %}
-      
-    <div class="index{{ '' if up else ' down' }}">
-      <div class="ring">
-        {{ '📈' if loop.first else '🏢' }}
-      </div>
 
-      <div>
-        <h3>{{ index.name }}</h3>
-        <div class="value">
-          {{ fmt(index.price) }}
+        {% set up = not ('-' in index.change|string or '−' in index.change|string) %}
+        {% set sp = split(index.change, index.price, up)|trim %}
+
+        <div class="index{{ '' if up else ' down' }}">
+
+            <div class="ring">
+                {% if loop.first %}
+                    <img src="{{ url_for('static', filename='images/graph.png') }}" alt="">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/buildings.svg') }}" alt="">
+                {% endif %}
+            </div>
+
+            <div>
+                <h3>{{ index.name }}</h3>
+
+                <div class="value">
+                    {{ fmt(index.price) }}
+                </div>
+
+                <div class="change">
+                    {{ '▲' if up else '▼' }}
+                    {{ sp.split('|')[0] }}
+                    ({{ '+' if up else '−' }}{{ sp.split('|')[1] }}%)
+                </div>
+            </div>
+
         </div>
 
-        <div class="change">
-          {{ '▲' if up else '▼' }} 
-          {{ sp.split('|')[0] }} 
-          ({{ '+' if up else '−' }}{{ sp.split('|')[1] }}%)
-        </div>
-      </div>
-      
-    </div>
     {% endfor %}
-  </section>
+</section>
 
   <!-- GAINERS & LOSERS -->
   <section class="movers">

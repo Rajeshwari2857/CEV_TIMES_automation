@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, send_file
-from POSTS import views, download
+from POSTS import views
 from LATEST_NEWS import main 
 from pathlib import Path
 import os, datetime, json
@@ -19,6 +19,11 @@ def posts():
     
     selected = views.read_from_json(main.SELECTION_BACKUP_FILE)
     headlines = selected.get("selected_national_headlines", [])
+    
+    data = {
+            "business_headlines": [],
+            "error_message": None
+        }
     
     byte = main.get_financial_byte()
     
@@ -41,10 +46,10 @@ def posts():
 def update_market_data_button():
     views.update_market_data()
     main.update_finance_byte()
-
-    data = main.generate_daily_news()
-    headlines = data
-    return render_template('posts.html', **headlines)
+    main.generate_daily_news()
+    
+    return redirect(url_for('posts')) 
+    # using render would require to pass all the data again
 
 
 @app.route('/posts/download')
@@ -52,7 +57,7 @@ def download_post():
 
     poster_url = url_for('posts', _external=True)
 
-    image = download.capture_poster(poster_url)
+    image = views.capture_poster(poster_url)
 
     date = datetime.date.today().strftime("%d %B %Y")
 
